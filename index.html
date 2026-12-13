@@ -19,20 +19,23 @@ main{max-width:1100px;margin:auto;padding:20px}
 small{color:#a9bad0}
 input,textarea,button{width:100%;padding:12px;border:0;border-radius:8px;margin-top:8px;font-size:15px}
 input,textarea{background:#101827;color:white;border:1px solid #40516a}
-button{background:#3b82f6;color:white;font-weight:bold;cursor:pointer}
-button:hover{background:#2563eb}
+button,.link-button{background:#3b82f6;color:white;font-weight:bold;cursor:pointer;text-decoration:none;display:block;text-align:center;padding:12px;border-radius:8px;margin-top:12px}
+button:hover,.link-button:hover{background:#2563eb}
 .item{padding:12px 0;border-bottom:1px solid #40516a}
 footer{text-align:center;padding:30px;color:#8294ac}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🏡 Familie Dashboard</h1>
 <p>Hjemmets samlede overblik</p>
 <div id="date"></div>
 </header>
+
 <main>
 <div class="grid">
+
 <section class="card">
 <h2>👨‍👩‍👦 Familien</h2>
 <div class="item">Oliver</div>
@@ -40,65 +43,81 @@ footer{text-align:center;padding:30px;color:#8294ac}
 <div class="item">Lucas</div>
 <div class="item">Jannie</div>
 </section>
+
 <section class="card">
 <h2>⚡ Elforbrug</h2>
 <div class="value">-- kWh</div>
 <small>Norlys</small>
 <p>Aktuelt elforbrug</p>
 </section>
+
 <section class="card">
 <h2>🔥 Fjernvarme</h2>
 <div class="value">-- kWh</div>
 <small>Hjørring Fjernvarme</small>
 <p>Varmeforbrug</p>
 </section>
+
 <section class="card">
 <h2>💧 Vand</h2>
 <div class="value">-- m³</div>
 <small>Hjørring Vandselskab</small>
 <p>Vandforbrug</p>
 </section>
+
 <section class="card">
-<h2>💰 Husets økonomi</h2>
-<label>Månedlige udgifter (kr.)</label>
-<input id="expenses" type="number" placeholder="Indtast udgifter">
-<label>Månedlige indtægter (kr.)</label>
-<input id="income" type="number" placeholder="Indtast indtægter">
-<button onclick="calculate()">Beregn rådighedsbeløb</button>
-<div class="value" id="balance">0 kr.</div>
+<h2>🎵 YouSee Musik</h2>
+<div class="value">🎧</div>
+<p>Din musik samlet ét sted</p>
+<a class="link-button"
+href="https://musik.yousee.dk/"
+target="_blank" rel="noopener noreferrer">
+Åbn YouSee Musik →
+</a>
 </section>
+
 <section class="card">
 <h2>📝 Huskeliste</h2>
 <input id="task" placeholder="Skriv en opgave...">
 <button onclick="addTask()">Tilføj opgave</button>
 <div id="tasks"></div>
 </section>
+
 <section class="card">
 <h2>📅 Familie-noter</h2>
-<textarea id="notes" rows="5" placeholder="Skriv familiens beskeder og aftaler..."></textarea>
-<small>Noterne gemmes automatisk på denne enhed.</small>
+<textarea id="notes" rows="5"
+placeholder="Skriv familiens beskeder og aftaler..."></textarea>
+<small>Noterne gemmes på denne enhed.</small>
 </section>
+
 </div>
 </main>
-<footer>Familie Dashboard · Hjemmets digitale samlingspunkt</footer>
+
+<footer>
+Familie Dashboard · Hjemmets digitale samlingspunkt
+</footer>
+
 <script>
 document.getElementById('date').textContent =
-new Date().toLocaleDateString('da-DK',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+new Date().toLocaleDateString('da-DK',{
+weekday:'long',
+year:'numeric',
+month:'long',
+day:'numeric'
+});
 
-function calculate(){
-let i=Number(document.getElementById('income').value);
-let e=Number(document.getElementById('expenses').value);
-document.getElementById('balance').textContent=(i-e).toLocaleString('da-DK')+' kr.';
-}
 function addTask(){
 let field=document.getElementById('task');
 if(!field.value.trim())return;
+
 let div=document.createElement('div');
 div.className='item';
 div.textContent='☐ '+field.value;
+
 document.getElementById('tasks').appendChild(div);
 field.value='';
 }
 </script>
+
 </body>
 </html>
